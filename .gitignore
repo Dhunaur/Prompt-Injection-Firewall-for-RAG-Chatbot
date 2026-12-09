@@ -1,0 +1,40 @@
+# Sensitive information
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Archives
+*.zip
+
+# Databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Large ML models
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

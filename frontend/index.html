@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Prompt Injection Firewall</title>
+
+    <!--
+      Theme, applied before the first paint so a visitor never sees a flash of the wrong theme.
+      The script picks the saved choice, or the OS setting on a first visit, and sets data-theme on <html>.
+      The style below gives the page its background straight away, before the app's CSS has loaded.
+      Keep the script in step with src/context/ThemeContext.jsx, and the two background colors
+      in step with --bg in src/theme.css.
+    -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("pif_theme");
+          if (theme !== "light" && theme !== "dark") {
+            theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          /* storage blocked: the app sets the theme once it loads */
+        }
+      })();
+    </script>
+    <style>
+      :root[data-theme="light"] { color-scheme: light; background: #f4f6f9; }
+      :root[data-theme="dark"] { color-scheme: dark; background: #12141c; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
